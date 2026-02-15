@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Un detalle para ti</title>
+    <style>
+        :root {
+            --color-sobre: #ff85a2;
+            --color-sobre-oscuro: #ef476f;
+            --color-papel: #ffffff;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffe5ec;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        .contenedor {
+            position: relative;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        /* --- ESCENA 1: EL SOBRE --- */
+        .sobre-wrapper {
+            position: relative;
+            width: 200px;
+            height: 150px;
+            background-color: var(--color-sobre);
+            border-radius: 0 0 10px 10px;
+            transition: transform 0.8s ease;
+        }
+
+        .tapa {
+            position: absolute;
+            top: 0;
+            left: 0;
+            border-left: 100px solid transparent;
+            border-right: 100px solid transparent;
+            border-top: 80px solid var(--color-sobre-oscuro);
+            transform-origin: top;
+            transition: transform 0.6s ease-in-out;
+            z-index: 3;
+        }
+
+        .carta {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 180px;
+            height: 100px;
+            background: var(--color-papel);
+            padding: 10px;
+            box-sizing: border-box;
+            transition: transform 0.8s ease-in-out;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #333;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        /* Animación al hacer click */
+        .contenedor.abierto .tapa {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .contenedor.abierto .carta {
+            transform: translate(-50%, -120px);
+        }
+
+        /* --- ESCENAS SIGUIENTES --- */
+        .escena {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: none;
+            width: 300px;
+            text-align: center;
+            animation: fadeIn 1.5s ease forwards;
+        }
+
+        .girasol { font-size: 80px; }
+        .texto-lindo { font-size: 24px; color: #d63384; font-weight: bold; margin-top: 15px; }
+        .final { font-size: 40px; color: #ff0054; font-weight: bold; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translate(-50%, -40%); }
+            to { opacity: 1; transform: translate(-50%, -50%); }
+        }
+
+        .oculto { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor" id="contenedorPrincipal" onclick="siguientePaso()">
+        <div id="escena1">
+            <div class="sobre-wrapper">
+                <div class="tapa"></div>
+                <div class="carta">
+                    <p>¿Quería darte algo antes que termine este día?</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="escena2" class="escena">
+            <div class="girasol">🌻🌻🌻</div>
+            <p class="texto-lindo">Para la más linda y bella</p>
+        </div>
+
+        <div id="escena3" class="escena">
+            <p class="final">Te quiero ❤️</p>
+        </div>
+    </div>
+
+    <script>
+        let paso = 0;
+
+        function siguientePaso() {
+            const contenedor = document.getElementById('contenedorPrincipal');
+            const e1 = document.getElementById('escena1');
+            const e2 = document.getElementById('escena2');
+            const e3 = document.getElementById('escena3');
+
+            if (paso === 0) {
+                // Abrir sobre
+                contenedor.classList.add('abierto');
+                paso++;
+            } else if (paso === 1) {
+                // Ir a los girasoles
+                e1.classList.add('oculto');
+                e2.style.display = 'block';
+                paso++;
+            } else if (paso === 2) {
+                // Ir al te quiero
+                e2.classList.add('oculto');
+                e3.style.display = 'block';
+                paso++;
+            }
+        }
+    </script>
+</body>
+</html>
